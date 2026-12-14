@@ -22,6 +22,7 @@ import android.graphics.Typeface;
 import android.util.SparseIntArray;
 
 import rkr.simplekeyboard.inputmethod.R;
+import rkr.simplekeyboard.inputmethod.latin.utils.KeyFonts;
 import rkr.simplekeyboard.inputmethod.latin.utils.ResourceUtils;
 
 public final class KeyVisualAttributes {
@@ -100,8 +101,10 @@ public final class KeyVisualAttributes {
 
     private KeyVisualAttributes(final TypedArray keyAttr) {
         if (keyAttr.hasValue(R.styleable.Keyboard_Key_keyTypeface)) {
-            mTypeface = Typeface.defaultFromStyle(
-                    keyAttr.getInt(R.styleable.Keyboard_Key_keyTypeface, Typeface.NORMAL));
+            final int typefaceValue = keyAttr.getInt(
+                    R.styleable.Keyboard_Key_keyTypeface, Typeface.NORMAL);
+            final Typeface bundled = KeyFonts.fromAttrValue(typefaceValue);
+            mTypeface = bundled != null ? bundled : Typeface.defaultFromStyle(typefaceValue);
         } else {
             mTypeface = null;
         }

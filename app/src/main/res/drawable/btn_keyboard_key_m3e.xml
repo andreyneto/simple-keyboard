@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3 Expressive theme for the fork. Licensed under the Apache License, Version 2.0. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Action key (enter/search/go): red pill. -->
+    <item android:state_active="true" android:state_pressed="true"
+          android:drawable="@drawable/m3e_key_action_pressed" />
+    <item android:state_active="true"
+          android:drawable="@drawable/m3e_key_action" />
+    <!-- Sticky keys (shift): tonal when on. -->
+    <item android:state_checkable="true" android:state_pressed="true"
+          android:drawable="@drawable/m3e_key_pressed" />
+    <item android:state_checkable="true" android:state_checked="true"
+          android:drawable="@drawable/m3e_key_pressed" />
+    <item android:state_checkable="true"
+          android:drawable="@drawable/m3e_key_functional" />
+    <!-- Empty keys. -->
+    <item android:state_empty="true" android:state_pressed="true"
+          android:drawable="@drawable/m3e_key_pressed" />
+    <item android:state_empty="true"
+          android:drawable="@android:color/transparent" />
+    <!-- Letter keys. -->
+    <item android:state_pressed="true"
+          android:drawable="@drawable/m3e_key_pressed" />
+    <item android:drawable="@drawable/m3e_key_normal" />
+</selector>

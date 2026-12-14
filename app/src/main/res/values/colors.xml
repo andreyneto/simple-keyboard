@@ -50,6 +50,21 @@
     <color name="key_hint_letter_color_lxx_dark">#80FFFFFF</color>
     <color name="key_background_normal_lxx_dark">#2AAAAAAA</color>
     <color name="key_background_pressed_lxx_dark">#4AAAAAAA</color>
+    <!-- Color resources for M3E theme (Wrapped dark, accent #DE252F). -->
+    <color name="background_m3e">#131316</color>
+    <color name="key_background_m3e">#26272B</color>
+    <color name="key_functional_background_m3e">#3F3F46</color>
+    <color name="key_pressed_background_m3e">#5C1418</color>
+    <color name="key_action_background_m3e">#DE252F</color>
+    <color name="key_action_pressed_background_m3e">#BF011D</color>
+    <color name="popup_background_m3e">#26272B</color>
+    <color name="key_text_color_m3e">#FAFAFA</color>
+    <color name="key_text_pressed_color_m3e">#FFB3AE</color>
+    <color name="key_text_secondary_color_m3e">#A0A0AB</color>
+    <dimen name="key_corner_radius_m3e">16dp</dimen>
+    <dimen name="pill_corner_radius_m3e">100dp</dimen>
+    <dimen name="popup_corner_radius_m3e">28dp</dimen>
+    <dimen name="popup_key_corner_radius_m3e">22dp</dimen>
     <!-- Dimensions for all themes. -->
     <dimen name="button_corner_radius_lxx">6dp</dimen>
  </resources>

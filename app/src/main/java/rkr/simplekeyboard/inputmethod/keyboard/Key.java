@@ -21,6 +21,8 @@ package rkr.simplekeyboard.inputmethod.keyboard;
 import android.content.res.TypedArray;
 import android.graphics.Rect;
 import android.graphics.Typeface;
+
+import rkr.simplekeyboard.inputmethod.latin.utils.KeyFonts;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 
@@ -544,7 +546,7 @@ public class Key implements Comparable<Key> {
     public final Typeface selectTypeface(final KeyDrawParams params) {
         switch (mLabelFlags & LABEL_FLAGS_FONT_MASK) {
         case LABEL_FLAGS_FONT_NORMAL:
-            return Typeface.DEFAULT;
+            return KeyFonts.regular(params.mTypeface);
         case LABEL_FLAGS_FONT_MONO_SPACE:
             return Typeface.MONOSPACE;
         case LABEL_FLAGS_FONT_DEFAULT:
@@ -617,7 +619,7 @@ public class Key implements Comparable<Key> {
         if (previewHasLetterSize()) {
             return selectTypeface(params);
         }
-        return Typeface.DEFAULT_BOLD;
+        return KeyFonts.bold(params.mTypeface);
     }
 
     public final boolean isAlignHintLabelToBottom(final int defaultFlags) {

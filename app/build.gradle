@@ -10,6 +10,11 @@ android {
         versionName "6.10"
     }
     buildTypes {
+        debug {
+            // Coexist with the upstream Simple Keyboard already installed on the device.
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-fork-debug"
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

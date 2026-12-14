@@ -80,6 +80,10 @@ public final class TypefaceUtils {
             return codePointOffset + labelSize + 0x1000;
         } else if (face == Typeface.MONOSPACE) {
             return codePointOffset + labelSize + 0x2000;
+        } else if (KeyFonts.isBundledBold(face)) {
+            return codePointOffset + labelSize + 0x4000;
+        } else if (KeyFonts.isBundled(face)) {
+            return codePointOffset + labelSize + 0x3000;
         } else {
             return codePointOffset + labelSize;
         }
