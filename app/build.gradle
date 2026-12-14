@@ -9,6 +9,22 @@ android {
         versionCode 151
         versionName "6.10"
     }
+    // Release signing key lives outside the repo; builds stay unsigned without it.
+    def keystorePropsFile = file(System.getenv("SK_KEYSTORE_PROPERTIES")
+            ?: "${System.getProperty('user.home')}/.android/simple-keyboard-fork/keystore.properties")
+    if (keystorePropsFile.exists()) {
+        def keystoreProps = new Properties()
+        keystorePropsFile.withInputStream { keystoreProps.load(it) }
+        signingConfigs {
+            release {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Coexist with the upstream Simple Keyboard already installed on the device.
@@ -17,6 +33,9 @@ android {
         }
         release {
             minifyEnabled true
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
