@@ -51,7 +51,8 @@
     </string-array>
 
     <array name="keyboard_theme_colors" translatable="false">
-        <item>@color/background_m3e</item>
+        <!-- M3E: the custom color is the accent. -->
+        <item>@color/key_action_background_m3e</item>
         <item>@color/background_lxx_system</item>
         <item>@color/background_lxx_system</item>
         <item>@color/background_lxx_light</item>

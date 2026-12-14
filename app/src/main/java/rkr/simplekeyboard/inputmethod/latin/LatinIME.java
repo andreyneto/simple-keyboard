@@ -930,7 +930,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
                 return;
             }
             final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(this);
-            final int keyboardColor = Settings.readKeyboardColor(prefs, this);
+            final int keyboardColor = Settings.getKeyboardTheme(this).mCustomColorIsAccent
+                    ? getResources().getColor(rkr.simplekeyboard.inputmethod.R.color.background_m3e)
+                    : Settings.readKeyboardColor(prefs, this);
             window.setNavigationBarColor(keyboardColor);
             window.setNavigationBarContrastEnforced(false);
             final int flag = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;

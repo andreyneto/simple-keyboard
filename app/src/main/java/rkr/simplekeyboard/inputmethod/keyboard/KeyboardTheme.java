@@ -43,7 +43,7 @@ public final class KeyboardTheme {
 
     /* package private for testing */
     static final KeyboardTheme[] KEYBOARD_THEMES = {
-        new KeyboardTheme(THEME_ID_M3E, "M3E", R.style.KeyboardTheme_M3E, false),
+        new KeyboardTheme(THEME_ID_M3E, "M3E", R.style.KeyboardTheme_M3E, true, true),
         new KeyboardTheme(THEME_ID_SYSTEM, "LXXSystem", R.style.KeyboardTheme_LXX_System, false),
         new KeyboardTheme(THEME_ID_SYSTEM_BORDER, "LXXSystemBorder", R.style.KeyboardTheme_LXX_System_Border, false),
         new KeyboardTheme(THEME_ID_LIGHT, "LXXLight", R.style.KeyboardTheme_LXX_Light, true),
@@ -56,6 +56,8 @@ public final class KeyboardTheme {
     public final int mStyleId;
     public final String mThemeName;
     public final boolean mCustomColorSupport;
+    /** The custom color replaces the accent instead of the keyboard background. */
+    public final boolean mCustomColorIsAccent;
 
     // Note: The themeId should be aligned with "themeId" attribute of Keyboard style
     // in values/themes-<style>.xml.
@@ -64,10 +66,25 @@ public final class KeyboardTheme {
             final String themeName,
             final int styleId,
             final boolean customColorSupport) {
+        this(themeId, themeName, styleId, customColorSupport, false);
+    }
+
+    private KeyboardTheme(
+            final int themeId,
+            final String themeName,
+            final int styleId,
+            final boolean customColorSupport,
+            final boolean customColorIsAccent) {
+        mCustomColorIsAccent = customColorIsAccent;
         mThemeId = themeId;
         mThemeName = themeName;
         mStyleId = styleId;
         mCustomColorSupport = customColorSupport;
+    }
+
+    /** Whether the custom color paints the keyboard background. */
+    public boolean customizesBackground() {
+        return mCustomColorSupport && !mCustomColorIsAccent;
     }
 
     @Override

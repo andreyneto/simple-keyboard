@@ -37,6 +37,7 @@ import java.util.HashSet;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.compat.PreferenceManagerCompat;
+import rkr.simplekeyboard.inputmethod.keyboard.internal.AccentColors;
 import rkr.simplekeyboard.inputmethod.keyboard.internal.KeyDrawParams;
 import rkr.simplekeyboard.inputmethod.keyboard.internal.KeyVisualAttributes;
 import rkr.simplekeyboard.inputmethod.latin.common.Constants;
@@ -143,6 +144,10 @@ public class KeyboardView extends View {
         final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(getContext());
         mCustomColor = Settings.readKeyboardColor(prefs, getContext());
         mTheme = Settings.getKeyboardTheme(getContext());
+        if (mTheme.mCustomColorIsAccent) {
+            AccentColors.apply(getResources(), mCustomColor,
+                    mKeyBackground, mFunctionalKeyBackground, mSpacebarBackground);
+        }
         invalidateAllKeys();
         requestLayout();
     }
@@ -229,7 +234,7 @@ public class KeyboardView extends View {
 
         final Paint paint = mPaint;
         final Drawable background = getBackground();
-        if (background != null && mTheme.mCustomColorSupport) {
+        if (background != null && mTheme.customizesBackground()) {
             if (keyboard.getClass() == MoreKeysKeyboard.class) {
                 background.setColorFilter(mCustomColor, PorterDuff.Mode.OVERLAY);
             } else {
@@ -359,7 +364,7 @@ public class KeyboardView extends View {
                 }
             }
 
-            paint.setColor(key.selectTextColor(params));
+            paint.setColor(isOnBrightAccent(key) ? AccentColors.ON_BRIGHT_ACCENT : key.selectTextColor(params));
             // Set a drop shadow for the text if the shadow radius is positive value.
             if (mKeyTextShadowRadius > 0.0f) {
                 paint.setShadowLayer(mKeyTextShadowRadius, 0.0f, 0.0f, params.mTextShadowColor);
@@ -431,8 +436,25 @@ public class KeyboardView extends View {
                 iconY = (keyHeight - iconHeight) / 2; // Align vertically center.
             }
             final int iconX = (keyWidth - iconWidth) / 2; // Align horizontally center.
+            final boolean darkIcon = isOnBrightAccent(key);
+            if (darkIcon) {
+                icon.setColorFilter(AccentColors.ON_BRIGHT_ACCENT, PorterDuff.Mode.SRC_IN);
+            }
             drawIcon(canvas, icon, iconX, iconY, iconWidth, iconHeight);
+            if (darkIcon) {
+                icon.clearColorFilter();
+            }
         }
+    }
+
+    private boolean isOnBrightAccent(final Key key) {
+        if (mTheme == null || !mTheme.mCustomColorIsAccent
+                || !AccentColors.needsDarkContent(mCustomColor)) {
+            return false;
+        }
+        // The action key and the selected key of a more-keys panel sit on the accent.
+        return key.hasActionKeyBackground()
+                || (key.isPressed() && getKeyboard() instanceof MoreKeysKeyboard);
     }
 
     protected static void drawIcon(final Canvas canvas, final Drawable icon,
